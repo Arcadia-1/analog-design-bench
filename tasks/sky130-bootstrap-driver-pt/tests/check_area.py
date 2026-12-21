@@ -3,16 +3,17 @@
 designable off-chip bootstrap capacitor limit (cboot <= 100 nF).
 
 The parser is deliberately small and fail-closed.  It expands local helper
-subcircuits reachable from ``bootstrap_driver`` and counts Sky130 MOS and
-capacitor leaves.  Geometry accepts ordinary/scientific SPICE numbers and the
-standard engineering suffixes.  Unsupported leaves, missing geometry,
-ambiguous multiplicity aliases, parameter expressions, and non-finite values
-are rejected before ngspice runs.
+subcircuits reachable from ``bootstrap_driver`` and counts Sky130 MOS,
+capacitor and resistor leaves.  Geometry accepts ordinary/scientific SPICE
+numbers and the standard engineering suffixes.  Unsupported leaves, missing
+geometry, ambiguous multiplicity aliases, parameter expressions, and
+non-finite values are rejected before ngspice runs.
 
 Area definitions (dimensions are the numeric micrometer values passed to the
 Sky130 wrappers):
   - MOS transistor: W * L * multiplicity * nf
   - MIM / MOS capacitor: W * L * multiplicity
+  - Resistor: W * L * multiplicity
 
 ``m``, ``mult``, and ``mf`` are accepted multiplicity spellings.  Supplying
 more than one spelling on one instance is rejected as ambiguous.
@@ -59,6 +60,7 @@ SPICE_NUMBER = re.compile(
 PARAM_NAME = re.compile(r"[a-z_]\w*\Z", re.IGNORECASE)
 MOS_PREFIXES = ("sky130_fd_pr__nfet_", "sky130_fd_pr__pfet_")
 CAP_PREFIX = "sky130_fd_pr__cap_"
+RES_PREFIX = "sky130_fd_pr__res_"
 
 
 class AreaError(ValueError):
@@ -199,9 +201,11 @@ def leaf_area(instance: Instance) -> tuple[float, int]:
     if instance.target.startswith(MOS_PREFIXES):
         nf = positive_integer(instance.params.get("nf", "1"), line=instance.line, parameter="nf")
         return width * length * mult * nf, mult * nf
-    if instance.target.startswith(CAP_PREFIX):
+    if instance.target.startswith((CAP_PREFIX, RES_PREFIX)):
         if "nf" in instance.params:
-            raise AreaError(f"line {instance.line}: nf is not an area factor for capacitor leaves")
+            raise AreaError(
+                f"line {instance.line}: nf is not an area factor for capacitor or resistor leaves"
+            )
         return width * length * mult, mult
     raise AreaError(f"line {instance.line}: unsupported on-chip leaf {instance.target}")
 
@@ -347,7 +351,8 @@ def main(argv: list[str] | None = None) -> int:
             f"exceeds budget {MAX_TOTAL_AREA_UM2:.0f}um^2"
         )
         return 1
-    if cboot > MAX_CBOOT_F:
+    # 100n parses to 1.0000000000000001e-07; the limit itself is allowed.
+    if cboot > MAX_CBOOT_F and not math.isclose(cboot, MAX_CBOOT_F, rel_tol=1e-9):
         print(
             f"{args.circuit}: off-chip bootstrap capacitor {cboot * 1e9:.1f}nF "
             f"exceeds limit {MAX_CBOOT_F * 1e9:.0f}nF"
