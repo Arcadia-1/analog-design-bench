@@ -1,0 +1,3 @@
+.subckt gilbert_mixer vss iref vdd lop lon rfp rfn ifoutp ifoutn
+* Implement your Sky130 2.4 GHz Gilbert-cell mixer here.
+.ends gilbert_mixer

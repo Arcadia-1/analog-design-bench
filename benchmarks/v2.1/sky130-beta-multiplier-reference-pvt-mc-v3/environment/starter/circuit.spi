@@ -1,0 +1,3 @@
+.subckt beta_multiplier_reference vss vdd vref iout
+* Implement your Sky130 beta-multiplier current reference here.
+.ends beta_multiplier_reference

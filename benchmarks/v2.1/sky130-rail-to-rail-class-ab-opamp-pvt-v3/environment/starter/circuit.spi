@@ -1,0 +1,3 @@
+.subckt rail_to_rail_class_ab_opamp vss iref vdd vinn vinp vout
+* Implement your Sky130 rail-to-rail class-AB op-amp here.
+.ends rail_to_rail_class_ab_opamp

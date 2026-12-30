@@ -1,0 +1,77 @@
+* Sky130 rail-to-rail input, class-AB output operational amplifier.
+* Complementary lvt input pairs with 1:1 tail-steering gm control,
+* folded-cascode summing stage, Monticelli floating class-AB bias,
+* common-source rail-to-rail output stage. Single 20 uA external reference.
+.subckt rail_to_rail_class_ab_opamp vss iref vdd vinn vinp vout
+
+* ---- bias core: iref is the NMOS mirror rail ----
+XREF iref iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+XBPF vbpd iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+XBPD vbpd vbpd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=48 nf=4
+
+* cascode gate bias generators
+XCNF vcn vbpd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=48 nf=4
+XCND vcn vcn vss vss sky130_fd_pr__nfet_01v8 l=2 w=4 nf=1
+XCPF vcp iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+XCPD vcp vcp vdd vdd sky130_fd_pr__pfet_01v8 l=2 w=10 nf=1
+
+* gm-control reference levels
+XRNF vrefn vbpd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=24 nf=2
+XRND vrefn vrefn vss vss sky130_fd_pr__nfet_01v8_lvt l=1 w=3 nf=1
+XRPF vrefp iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=1
+XRPD vrefp vrefp vdd vdd sky130_fd_pr__pfet_01v8_lvt l=1 w=8 nf=1
+
+* ---- complementary input pairs with tail steering ----
+XTN ntail iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+XN1 fp1 vinp ntail vss sky130_fd_pr__nfet_01v8_lvt l=0.5 w=48 nf=6
+XN2 fp2 vinn ntail vss sky130_fd_pr__nfet_01v8_lvt l=0.5 w=48 nf=6
+XTP ptail vbpd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=48 nf=4
+XP1 fn1 vinp ptail ptail sky130_fd_pr__pfet_01v8_lvt l=0.5 w=96 nf=8
+XP2 fn2 vinn ptail ptail sky130_fd_pr__pfet_01v8_lvt l=0.5 w=96 nf=8
+
+* current switches divert unused tail current to the opposite pair
+XSWN swnd vrefn ntail vss sky130_fd_pr__nfet_01v8_lvt l=0.5 w=48 nf=6
+XSWM1 swnd swnd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=48 nf=4
+XSWM2 ptail swnd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=96 nf=8
+XSWP swpd vrefp ptail ptail sky130_fd_pr__pfet_01v8_lvt l=0.5 w=96 nf=8
+XSWM3 swpd swpd vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+XSWM4 ntail swpd vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+
+* ---- folded-cascode summing stage ----
+* fold-sink bias rail tracks the steered tail currents so that the
+* cascode branch current stays constant over the input common-mode range
+XSNKF vbsink vbpd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=120 nf=8
+XSNKC vbsink swnd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=48 nf=4
+XSNKR vbsink swpd vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=1
+XSNKD vbsink vbsink vss vss sky130_fd_pr__nfet_01v8 l=1 w=40 nf=4
+* bottom current sinks
+XNS1 fn1 vbsink vss vss sky130_fd_pr__nfet_01v8 l=1 w=40 nf=4
+XNS2 fn2 vbsink vss vss sky130_fd_pr__nfet_01v8 l=1 w=40 nf=4
+* NMOS cascodes
+XNC1 ml vcn fn1 vss sky130_fd_pr__nfet_01v8 l=0.5 w=24 nf=2
+XNC2 gn vcn fn2 vss sky130_fd_pr__nfet_01v8 l=0.5 w=24 nf=2
+* top cascoded mirror
+XPS1 fp1 ml vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=120 nf=8
+XPS2 fp2 ml vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=120 nf=8
+XPC1 ml vcp fp1 vdd sky130_fd_pr__pfet_01v8 l=0.5 w=60 nf=4
+XPC2 gp vcp fp2 vdd sky130_fd_pr__pfet_01v8 l=0.5 w=60 nf=4
+
+* ---- Monticelli floating class-AB control ----
+XABN gp vabn gn vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=2
+XABP gn vabp gp vdd sky130_fd_pr__pfet_01v8_lvt l=0.5 w=32 nf=4
+* translinear bias stacks
+XLNF vabn vbpd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=48 nf=4
+XLN1 vabn vabn x1 vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=2
+XLN2 x1 x1 vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=8 nf=2
+XLPF vabp iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=2
+XLP1 vabp vabp y1 vdd sky130_fd_pr__pfet_01v8_lvt l=0.5 w=32 nf=4
+XLP2 y1 y1 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=0.5 w=24 nf=4
+
+* ---- class-AB rail-to-rail output stage ----
+XOUTP vout gp vdd vdd sky130_fd_pr__pfet_01v8_lvt l=0.5 w=144 nf=12
+XOUTN vout gn vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=48 nf=8
+
+* cascoded Miller compensation
+XCMP vout fp2 sky130_fd_pr__cap_mim_m3_1 w=23.26 l=23.26 m=2 mult=2
+XCMN vout fn2 sky130_fd_pr__cap_mim_m3_1 w=23.26 l=23.26 m=2 mult=2
+.ends rail_to_rail_class_ab_opamp

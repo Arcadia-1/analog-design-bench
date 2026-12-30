@@ -1,0 +1,3 @@
+.subckt switched_capacitor_dac_6bit vss reset b0 b1 b2 b3 b4 b5 vdd vout
+* Implement your Sky130 6-bit switched-capacitor DAC here.
+.ends switched_capacitor_dac_6bit

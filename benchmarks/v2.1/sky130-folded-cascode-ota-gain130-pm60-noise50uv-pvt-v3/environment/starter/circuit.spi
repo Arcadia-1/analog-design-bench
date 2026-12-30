@@ -1,0 +1,3 @@
+.subckt folded_cascode_ota vss iref vdd vinn vinp vout
+* Implement your Sky130 ultra-high-gain folded-cascode OTA here.
+.ends folded_cascode_ota

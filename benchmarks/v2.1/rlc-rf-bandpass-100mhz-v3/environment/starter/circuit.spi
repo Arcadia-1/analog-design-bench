@@ -1,0 +1,3 @@
+.subckt rlc_rf_bandpass IN OUT COM
+* Implement your 100 MHz passive RLC band-pass filter here.
+.ends rlc_rf_bandpass

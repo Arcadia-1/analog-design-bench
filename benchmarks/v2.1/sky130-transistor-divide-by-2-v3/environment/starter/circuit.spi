@@ -1,0 +1,3 @@
+.subckt divide_by_2 clk reset vdd vss clkout
+* Implement your Sky130 transistor-level divide-by-2 circuit here.
+.ends divide_by_2

@@ -1,0 +1,4 @@
+.subckt rlc_broadband_match IN OUT COM
+R1 IN OUT 100
+R2 IN COM 75
+.ends rlc_broadband_match

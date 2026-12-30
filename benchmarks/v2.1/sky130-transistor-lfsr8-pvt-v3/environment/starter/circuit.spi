@@ -1,0 +1,3 @@
+.subckt lfsr8 clk load sin vdd vss q0 q1 q2 q3 q4 q5 q6 q7
+* Implement your Sky130 transistor-level 8-bit LFSR here.
+.ends lfsr8

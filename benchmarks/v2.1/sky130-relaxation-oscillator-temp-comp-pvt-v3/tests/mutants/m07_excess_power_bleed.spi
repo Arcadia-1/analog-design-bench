@@ -1,0 +1,82 @@
+.subckt ro_r30k a b vss
+XRU a b vss sky130_fd_pr__res_high_po w=1.00 l=88.14
+.ends ro_r30k
+
+.subckt ro_inv a y vdd vss
+XP y a vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1
+XN y a vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+.ends ro_inv
+
+.subckt ro_nor2 a b y vdd vss
+XP1 py a vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=8 nf=2
+XP2 y b py vdd sky130_fd_pr__pfet_01v8 l=0.15 w=8 nf=2
+XN1 y a vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+XN2 y b vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+.ends ro_nor2
+
+.subckt relaxation_oscillator vss vdd out
+* ---- bias rails ----
+XRB vdd nbd vss sky130_fd_pr__res_high_po w=0.69 l=178.12
+XMBN nbd nbd vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=2
+XMBL nbp nbd vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=2
+XMBP nbp nbp vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=16 nf=4
+* ---- self-disabling power-on reset: begin in the charge state ----
+* nstart initially follows vdd and holds q low.  Once the bias rail nbd
+* rises, XSTOFF discharges nstart so this branch is inactive in steady state.
+XRSTU vdd nstart vss sky130_fd_pr__res_xhigh_po w=0.69 l=317.00
+XSTOFF nstart nbd vss vss sky130_fd_pr__nfet_01v8 l=1 w=2 nf=1
+XSTQ q nstart vss vss sky130_fd_pr__nfet_01v8 l=1 w=4 nf=1
+* ---- ratiometric threshold divider ----
+XRD1_1 vdd RD1_s1 vss ro_r30k
+XRD1_2 RD1_s1 RD1_s2 vss ro_r30k
+XRD1_3 RD1_s2 RD1_s3 vss ro_r30k
+XRD1_4 RD1_s3 RD1_s4 vss ro_r30k
+XRD1_5 RD1_s4 vhi vss ro_r30k
+XRD2_1 vhi RD2_s1 vss ro_r30k
+XRD2_2 RD2_s1 RD2_s2 vss ro_r30k
+XRD2_3 RD2_s2 vlo vss ro_r30k
+XRD3_1 vlo RD3_s1 vss ro_r30k
+XRD3_2 RD3_s1 vss vss ro_r30k
+XCDH vhi vss sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17 m=2 mult=2
+XCDL vlo vss sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17 m=2 mult=2
+* ---- servo V2I: force vri = vlo so Ich = 0.2*VDD/RI ----
+XMA1 a1 vlo tail vdd sky130_fd_pr__pfet_01v8 l=0.5 w=32 nf=8
+XMA2 a2 vri tail vdd sky130_fd_pr__pfet_01v8 l=0.5 w=32 nf=8
+XMAT tail nbp vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=32 nf=4
+XMAL1 a1 a1 vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=2
+XMAL2 a2 a1 vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=2
+XMPASS ipd a2 vri vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=4
+XRI_HI vri vri_tc vss sky130_fd_pr__res_high_po w=1.00 l=84.30
+XRI_XHI vri_tc vss vss sky130_fd_pr__res_xhigh_po w=1.41 l=3.41
+XCCA a2 vss sky130_fd_pr__cap_mim_m3_1 w=12.06 l=12.06
+* ---- current mirrors: charge I, switched discharge 2I ----
+XMPD ipd ipd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=24 nf=6
+XMPC vcap ipd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=24 nf=6
+XMPS ind ipd vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=24 nf=6
+XMND ind ind vss vss sky130_fd_pr__nfet_01v8 l=1 w=12 nf=3
+XMNS dsw ind vss vss sky130_fd_pr__nfet_01v8 l=1 w=24 nf=6
+XMSW vcap q dsw vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=4
+* ---- timing capacitor ----
+XCT vcap vss sky130_fd_pr__cap_mim_m3_1 w=27.90 l=27.90 m=6 mult=6
+* ---- comparator high (NMOS pair): s=1 when vcap > vhi ----
+XH1 h1 vcap htail vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=4
+XH2 h2 vhi htail vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=4
+XHT htail nbd vss vss sky130_fd_pr__nfet_01v8 l=1 w=16 nf=4
+XHL1 h1 h2 vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=16 nf=4
+XHL2 h2 h2 vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=16 nf=4
+XHI1 h1 sset vdd vss ro_inv
+* ---- comparator low (PMOS pair): r=1 when vcap < vlo ----
+XL1 l1 vcap ltail vdd sky130_fd_pr__pfet_01v8 l=0.5 w=32 nf=8
+XL2 l2 vlo ltail vdd sky130_fd_pr__pfet_01v8 l=0.5 w=32 nf=8
+XLT ltail nbp vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=32 nf=4
+XLL1 l1 l1 vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=8 nf=2
+XLL2 l2 l1 vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=8 nf=2
+XLI1 l2 rrst vdd vss ro_inv
+* ---- NOR SR latch: q=1 discharge, q=0 charge ----
+XSR1 rrst qb q vdd vss ro_nor2
+XSR2 sset q qb vdd vss ro_nor2
+* ---- output buffer ----
+XOB1 q ob1 vdd vss ro_inv
+XOB2 ob1 out vdd vss ro_inv
+XBLEED vdd vdd vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=20 nf=4
+.ends relaxation_oscillator

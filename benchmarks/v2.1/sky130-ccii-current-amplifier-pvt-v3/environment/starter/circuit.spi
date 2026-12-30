@@ -1,0 +1,3 @@
+.subckt ccii_current_amplifier vss iref vdd y x z
+* Implement your Sky130 CCII+ current amplifier here.
+.ends ccii_current_amplifier

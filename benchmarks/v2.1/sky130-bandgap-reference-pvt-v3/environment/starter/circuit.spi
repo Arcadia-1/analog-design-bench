@@ -1,0 +1,3 @@
+.subckt bandgap_reference vss vdd vref
+* Implement your Sky130 bandgap voltage reference core here.
+.ends bandgap_reference

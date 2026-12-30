@@ -1,0 +1,199 @@
+* Sky130 capacitively coupled chopper instrumentation amplifier (CCIA).
+* MOS terminal order: D G S B (drain, gate, source, bulk/body).
+* Closed-loop gain is set by Cin/Cfb = 8 pF/0.4 pF = 20. Longer gain-stage
+* devices preserve loop gain across PVT while retaining constant W/L.
+* Signal path: input chopper -> capacitive feedback summing nodes -> chopped
+* PMOS-input folded cascode -> second gain stage -> output ripple filter.
+* Suffixes _1 and _2 identify the two symmetric branches before demodulation;
+* their instantaneous polarity swaps with the two-phase chopping clock.
+
+* Logic helpers.
+.subckt cia_inv vss vdd in out
+XMN_PULLDOWN out in vss 0 sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1
+XMP_PULLUP out in vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2 nf=1
+.ends cia_inv
+
+.subckt cia_invb vss vdd in out
+XMN_PULLDOWN out in vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+XMP_PULLUP out in vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1
+.ends cia_invb
+
+.subckt cia_nand vss vdd in_a in_b out
+XMN_PULLDOWN_TOP out in_a nstack vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+XMN_PULLDOWN_BOTTOM nstack in_b vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+XMP_PULLUP_A out in_a vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2 nf=1
+XMP_PULLUP_B out in_b vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2 nf=1
+.ends cia_nand
+
+* Two-phase non-overlapping clock generator.
+.subckt cia_ckgen vss vdd clk_in phase1 phase1_b phase2 phase2_b
+XINV_CLK vss vdd clk_in clk_b cia_inv
+XNAND_PHASE1 vss vdd clk_b phase2_delay phase1_raw cia_nand
+XNAND_PHASE2 vss vdd clk_in phase1_delay phase2_raw cia_nand
+XDELAY_PHASE1_A vss vdd phase1_raw phase1_delay_mid cia_inv
+XDELAY_PHASE1_B vss vdd phase1_delay_mid phase1_delay cia_inv
+XDELAY_PHASE2_A vss vdd phase2_raw phase2_delay_mid cia_inv
+XDELAY_PHASE2_B vss vdd phase2_delay_mid phase2_delay cia_inv
+XBUFFER_PHASE1 vss vdd phase1_raw phase1 cia_invb
+XINVERT_PHASE1 vss vdd phase1 phase1_b cia_invb
+XBUFFER_PHASE2 vss vdd phase2_raw phase2 cia_invb
+XINVERT_PHASE2 vss vdd phase2 phase2_b cia_invb
+.ends cia_ckgen
+
+* Signal-side transmission-gate chopper.
+.subckt cia_choptg vss vdd phase1 phase1_b phase2 phase2_b in1 in2 out1 out2
+XMN_STRAIGHT_1 out1 phase1 in1 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=16 nf=1
+XMP_STRAIGHT_1 out1 phase1_b in1 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=32 nf=2
+XMN_STRAIGHT_2 out2 phase1 in2 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=16 nf=1
+XMP_STRAIGHT_2 out2 phase1_b in2 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=32 nf=2
+XMN_CROSS_1 out2 phase2 in1 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=16 nf=1
+XMP_CROSS_1 out2 phase2_b in1 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=32 nf=2
+XMN_CROSS_2 out1 phase2 in2 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=16 nf=1
+XMP_CROSS_2 out1 phase2_b in2 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=32 nf=2
+.ends cia_choptg
+
+* Feedback-side transmission-gate chopper with lower charge injection.
+.subckt cia_choptgs vss vdd phase1 phase1_b phase2 phase2_b in1 in2 out1 out2
+XMN_STRAIGHT_1 out1 phase1 in1 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=2 nf=1
+XMP_STRAIGHT_1 out1 phase1_b in1 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=2 nf=1
+XMN_STRAIGHT_2 out2 phase1 in2 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=2 nf=1
+XMP_STRAIGHT_2 out2 phase1_b in2 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=2 nf=1
+XMN_CROSS_1 out2 phase2 in1 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=2 nf=1
+XMP_CROSS_1 out2 phase2_b in1 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=2 nf=1
+XMN_CROSS_2 out1 phase2 in2 vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=2 nf=1
+XMP_CROSS_2 out1 phase2_b in2 vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=2 nf=1
+.ends cia_choptgs
+
+* Current-domain choppers at the folded-cascode nodes.
+.subckt cia_chopn vss phase1 phase2 in1 in2 out1 out2
+XMN_STRAIGHT_1 out1 phase1 in1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=3 nf=1
+XMN_STRAIGHT_2 out2 phase1 in2 vss sky130_fd_pr__nfet_01v8 l=0.15 w=3 nf=1
+XMN_CROSS_1 out2 phase2 in1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=3 nf=1
+XMN_CROSS_2 out1 phase2 in2 vss sky130_fd_pr__nfet_01v8 l=0.15 w=3 nf=1
+.ends cia_chopn
+
+.subckt cia_chopp vdd phase1_b phase2_b in1 in2 out1 out2
+XMP_STRAIGHT_1 out1 phase1_b in1 vdd sky130_fd_pr__pfet_01v8 l=0.15 w=6 nf=1
+XMP_STRAIGHT_2 out2 phase1_b in2 vdd sky130_fd_pr__pfet_01v8 l=0.15 w=6 nf=1
+XMP_CROSS_1 out2 phase2_b in1 vdd sky130_fd_pr__pfet_01v8 l=0.15 w=6 nf=1
+XMP_CROSS_2 out1 phase2_b in2 vdd sky130_fd_pr__pfet_01v8 l=0.15 w=6 nf=1
+.ends cia_chopp
+
+* Bias tree derived from the externally supplied 20 uA reference current.
+.subckt cia_bias vss iref vdd bias_p_main bias_n_cascode bias_p_cascode bias_p_tail_cascode input_gate_bias
+
+* Reference-current conditioning and main PMOS gate bias.
+XMN_IREF_DIODE iref iref iref_source_deg vss sky130_fd_pr__nfet_01v8 l=2 w=12 nf=3
+XR_IREF_SOURCE iref_source_deg vss vss sky130_fd_pr__res_high_po w=1.00 l=14.35
+XC_IREF_FILTER iref vss sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17 m=2 mult=2
+XR_BIAS_P_SOURCE vdd bias_p_source vss sky130_fd_pr__res_high_po w=1.00 l=29.11
+XMP_BIAS_P_DIODE bias_p_main bias_p_main bias_p_source vdd sky130_fd_pr__pfet_01v8 l=1 w=20 nf=4
+XMN_BIAS_P_SINK bias_p_main iref bias_p_sink_source vss sky130_fd_pr__nfet_01v8 l=2 w=6 nf=2
+XR_BIAS_P_SINK bias_p_sink_source vss vss sky130_fd_pr__res_high_po w=1.00 l=29.11
+XC_BIAS_P_FILTER bias_p_main vdd sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17 m=2 mult=2
+
+* NMOS folded-cascode gate bias.
+XR_BIAS_NCAS_SOURCE vdd bias_ncas_p_source vss sky130_fd_pr__res_high_po w=1.00 l=58.62
+XMP_BIAS_NCAS_FEED bias_n_cascode bias_p_main bias_ncas_p_source vdd sky130_fd_pr__pfet_01v8 l=1 w=10 nf=2
+XMN_BIAS_NCAS_DIODE bias_n_cascode bias_n_cascode bias_ncas_n_source vss sky130_fd_pr__nfet_01v8_lvt l=1 w=20 nf=4
+XR_BIAS_NCAS_SINK bias_ncas_n_source vss vss sky130_fd_pr__res_high_po w=1.00 l=220.98
+XC_BIAS_NCAS_FILTER bias_n_cascode vss sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17
+
+* PMOS load-cascode gate bias.
+XR_BIAS_PCAS_SOURCE vdd bias_pcas_p_source vss sky130_fd_pr__res_high_po w=0.69 l=178.12
+XMP_BIAS_PCAS_DIODE bias_p_cascode bias_p_cascode bias_pcas_p_source vdd sky130_fd_pr__pfet_01v8_lvt l=1 w=20 nf=4
+XMN_BIAS_PCAS_SINK bias_p_cascode iref bias_pcas_n_source vss sky130_fd_pr__nfet_01v8 l=2 w=3 nf=1
+XR_BIAS_PCAS_SINK bias_pcas_n_source vss vss sky130_fd_pr__res_high_po w=1.00 l=58.62
+XC_BIAS_PCAS_FILTER bias_p_cascode vdd sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17
+
+* PMOS input-tail cascode gate bias.
+XR_BIAS_TAILCAS_SOURCE vdd bias_tailcas_p_source vss sky130_fd_pr__res_high_po w=1.00 l=176.70
+XMP_BIAS_TAILCAS_DIODE bias_p_tail_cascode bias_p_tail_cascode bias_tailcas_p_source vdd sky130_fd_pr__pfet_01v8_lvt l=0.5 w=10 nf=2
+XMN_BIAS_TAILCAS_SINK bias_p_tail_cascode iref bias_tailcas_n_source vss sky130_fd_pr__nfet_01v8 l=2 w=3 nf=1
+XR_BIAS_TAILCAS_SINK bias_tailcas_n_source vss vss sky130_fd_pr__res_high_po w=1.00 l=58.62
+XC_BIAS_TAILCAS_FILTER bias_p_tail_cascode vdd sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17
+
+* DC-restoration bias for the capacitively coupled input gates.
+XR_INPUT_GATE_BIAS_SOURCE vdd input_gate_bias_p_source vss sky130_fd_pr__res_high_po w=1.00 l=73.38
+XMP_INPUT_GATE_BIAS input_gate_bias bias_p_main input_gate_bias_p_source vdd sky130_fd_pr__pfet_01v8 l=1 w=8 nf=2
+XR_INPUT_GATE_BIAS_RETURN input_gate_bias vss vss sky130_fd_pr__res_high_po w=0.69 l=297.07
+XC_INPUT_GATE_BIAS_FILTER input_gate_bias vss sky130_fd_pr__cap_mim_m3_1 w=22.17 l=22.17 m=2 mult=2
+.ends cia_bias
+
+* Chopped PMOS-input folded-cascode gain stage.
+.subckt cia_folded_cascode vss iref vdd phase1 phase1_b phase2 phase2_b
++ amp_gate_1 amp_gate_2 bias_p_main bias_n_cascode bias_p_cascode
++ bias_p_tail_cascode gain_node_1 gain_node_2
+
+* Cascoded PMOS tail source and matched differential input pair.
+XR_INPUT_TAIL_SOURCE vdd input_tail_p_source vss sky130_fd_pr__res_high_po w=1.00 l=18.04
+XMP_INPUT_TAIL_SOURCE input_tail_cascode_source bias_p_main input_tail_p_source vdd sky130_fd_pr__pfet_01v8 l=1 w=32 nf=4
+XMP_INPUT_TAIL_CASCODE input_pair_source bias_p_tail_cascode input_tail_cascode_source vdd sky130_fd_pr__pfet_01v8_lvt l=0.5 w=32 nf=4
+XMP_INPUT_BRANCH_1 fold_raw_1 amp_gate_1 input_pair_source input_pair_source sky130_fd_pr__pfet_01v8_lvt l=1.25 w=480 nf=60
+XMP_INPUT_BRANCH_2 fold_raw_2 amp_gate_2 input_pair_source input_pair_source sky130_fd_pr__pfet_01v8_lvt l=1.25 w=480 nf=60
+
+* Source-degenerated NMOS folding-current sinks.
+XMN_FOLD_SINK_1 fold_raw_1 iref fold_sink_source_1 vss sky130_fd_pr__nfet_01v8 l=2 w=8.4 nf=2
+XR_FOLD_SINK_1 fold_sink_source_1 vss vss sky130_fd_pr__res_high_po w=1.00 l=20.67
+XMN_FOLD_SINK_2 fold_raw_2 iref fold_sink_source_2 vss sky130_fd_pr__nfet_01v8 l=2 w=8.4 nf=2
+XR_FOLD_SINK_2 fold_sink_source_2 vss vss sky130_fd_pr__res_high_po w=1.00 l=20.67
+
+* NMOS current-domain chopper followed by the folded cascodes.
+XCHOP_FOLD_N vss phase1 phase2 fold_raw_1 fold_raw_2 fold_chop_1 fold_chop_2 cia_chopn
+XMN_FOLD_CASCODE_1 gain_node_1 bias_n_cascode fold_chop_1 vss sky130_fd_pr__nfet_01v8_lvt l=2.5 w=60 nf=10
+XMN_FOLD_CASCODE_2 gain_node_2 bias_n_cascode fold_chop_2 vss sky130_fd_pr__nfet_01v8_lvt l=2.5 w=60 nf=10
+
+* PMOS controlled load, current-domain chopper, and load cascodes.
+XR_PLOAD_SOURCE_1 vdd p_load_source_1 vss sky130_fd_pr__res_high_po w=1.00 l=122.58
+XMP_PLOAD_CONTROL_1 p_load_raw_1 gain_node_1 p_load_source_1 vdd sky130_fd_pr__pfet_01v8_lvt l=2.5 w=80 nf=10
+XR_PLOAD_SOURCE_2 vdd p_load_source_2 vss sky130_fd_pr__res_high_po w=1.00 l=122.58
+XMP_PLOAD_CONTROL_2 p_load_raw_2 gain_node_1 p_load_source_2 vdd sky130_fd_pr__pfet_01v8_lvt l=2.5 w=80 nf=10
+XCHOP_PLOAD vdd phase1_b phase2_b p_load_raw_1 p_load_raw_2 p_load_chop_1 p_load_chop_2 cia_chopp
+XMP_PLOAD_CASCODE_1 gain_node_1 bias_p_cascode p_load_chop_1 vdd sky130_fd_pr__pfet_01v8_lvt l=2.5 w=60 nf=10
+XMP_PLOAD_CASCODE_2 gain_node_2 bias_p_cascode p_load_chop_2 vdd sky130_fd_pr__pfet_01v8_lvt l=2.5 w=60 nf=10
+.ends cia_folded_cascode
+
+* Single-ended second gain stage with compensation and ripple filtering.
+.subckt cia_second_stage vss vdd bias_p_main gain_node stage2_out_raw vout
+
+* Common-source voltage-gain device and PMOS active load.
+XMN_STAGE2_GAIN stage2_out_raw gain_node vss vss sky130_fd_pr__nfet_01v8 l=1.25 w=20 nf=5
+XR_STAGE2_LOAD_SOURCE vdd stage2_load_source vss sky130_fd_pr__res_high_po w=2.00 l=5.78
+XMP_STAGE2_LOAD stage2_out_raw bias_p_main stage2_load_source vdd sky130_fd_pr__pfet_01v8 l=2.5 w=480 nf=60
+
+* Series-R Miller compensation and resistive output ripple isolation.
+XC_MILLER stage2_out_raw comp_zero_node sky130_fd_pr__cap_mim_m3_1 w=27.20 l=27.20 m=3 mult=3
+XR_MILLER_ZERO comp_zero_node gain_node vss sky130_fd_pr__res_high_po w=2.00 l=8.50
+XR_OUTPUT_RIPPLE_FILTER stage2_out_raw vout vss sky130_fd_pr__res_high_po w=1.00 l=64.53
+.ends cia_second_stage
+
+* Top-level assembly: clocking, capacitive frontend, bias, and two gain stages.
+.subckt chopper_instrumentation_amplifier vss iref vdd clk vinp vinn vref vout
+
+* Generate complementary non-overlapping chopping phases from the external clock.
+XCLK_PHASE_GEN vss vdd clk phi1 phi1_b phi2 phi2_b cia_ckgen
+
+* Modulate the differential input and close the capacitor-ratio feedback loop.
+XCHOP_INPUT vss vdd phi1 phi1_b phi2 phi2_b vinn vinp vin_mod_1 vin_mod_2 cia_choptg
+XCIN_BRANCH_1 vin_mod_1 amp_gate_1 sky130_fd_pr__cap_mim_m3_1 w=13.95 l=13.95 m=20 mult=20
+XCIN_BRANCH_2 vin_mod_2 amp_gate_2 sky130_fd_pr__cap_mim_m3_1 w=13.95 l=13.95 m=20 mult=20
+XCHOP_FEEDBACK vss vdd phi1 phi1_b phi2 phi2_b stage2_out_raw vref fb_chop_1 fb_chop_2 cia_choptgs
+XRFB_DAMP_1 fb_chop_1 fb_cap_drive_1 vss sky130_fd_pr__res_high_po w=1.00 l=12.28
+XRFB_DAMP_2 fb_chop_2 fb_cap_drive_2 vss sky130_fd_pr__res_high_po w=1.00 l=12.28
+XCFB_BRANCH_1 fb_cap_drive_1 amp_gate_1 sky130_fd_pr__cap_mim_m3_1 w=13.95 l=13.95 m=1 mult=1
+XCFB_BRANCH_2 fb_cap_drive_2 amp_gate_2 sky130_fd_pr__cap_mim_m3_1 w=13.95 l=13.95 m=1 mult=1
+XR_INPUT_BIAS_1 amp_gate_1 input_gate_bias vss sky130_fd_pr__res_high_po w=0.69 l=594.44
+XR_INPUT_BIAS_2 amp_gate_2 input_gate_bias vss sky130_fd_pr__res_high_po w=0.69 l=594.44
+
+* Derive all analog bias voltages from the supplied reference current.
+XBIAS_TREE vss iref vdd bias_p_main bias_n_cascode bias_p_cascode bias_p_tail_cascode input_gate_bias cia_bias
+
+* Provide chopped first-stage gain at the two folded-cascode output nodes.
+XFOLDED_CASCODE vss iref vdd phi1 phi1_b phi2 phi2_b
++ amp_gate_1 amp_gate_2 bias_p_main bias_n_cascode bias_p_cascode
++ bias_p_tail_cascode gain_node_1 gain_node_2 cia_folded_cascode
+
+* Drive the single-ended output and feed the unfiltered node back to the chopper.
+XSECOND_STAGE vss vdd bias_p_main gain_node_2 stage2_out_raw vout cia_second_stage
+
+.ends chopper_instrumentation_amplifier

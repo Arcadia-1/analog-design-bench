@@ -1,0 +1,3 @@
+.subckt fd_ota_5t_cmfb vss iref vdd vinn vinp vocm voutn voutp
+* Implement your Sky130 fully differential 5T OTA with CMFB here.
+.ends fd_ota_5t_cmfb

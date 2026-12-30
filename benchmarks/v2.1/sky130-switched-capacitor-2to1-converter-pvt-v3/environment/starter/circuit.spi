@@ -1,0 +1,3 @@
+.subckt sc_2to1_converter vss vdd clk vout
+* Implement your Sky130 2:1 switched-capacitor converter here.
+.ends sc_2to1_converter

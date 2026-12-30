@@ -1,0 +1,3 @@
+.subckt wilson_current_mirror vss iref out
+* Implement your Sky130 high-output-impedance 1:1 current mirror here.
+.ends wilson_current_mirror

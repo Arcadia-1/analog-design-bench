@@ -1,0 +1,3 @@
+.subckt dac5_segmented vss iref vdd b4 b3 b2 b1 b0 ioutp ioutn
+* Implement your Sky130 5-bit current-steering DAC here.
+.ends dac5_segmented

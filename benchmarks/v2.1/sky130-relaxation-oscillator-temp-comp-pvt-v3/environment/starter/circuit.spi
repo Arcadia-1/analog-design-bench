@@ -1,0 +1,3 @@
+.subckt relaxation_oscillator vss vdd out
+* Implement your Sky130 temperature-compensated relaxation oscillator here.
+.ends relaxation_oscillator

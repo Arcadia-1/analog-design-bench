@@ -1,0 +1,63 @@
+* Brownout and power-on-reset supervisor.
+* A 1 Mohm supply divider feeds a low-voltage NMOS-input comparator biased from iref (5 uA tail);
+* hysteresis comes from switching the bottom divider segment with pgood. pgood drives a
+* filtered RC reset timer: a slow discharge rejects short dips, a fast discharge path engages
+* once reset is asserted, and the charge time sets the reset timeout. Every PMOS is the
+* low-threshold device so that the logic still switches with a 1.0 V supply when cold.
+
+.subckt por_inv a y vdd vss
+XP y a vdd vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=1
+XN y a vss 0 sky130_fd_pr__nfet_01v8 l=0.15 w=0.5
+.ends por_inv
+
+* Long-channel inverter for the slow timer node: little crowbar current while it switches.
+.subckt por_weak_inv a y vdd vss
+XP y a vdd vdd sky130_fd_pr__pfet_01v8_lvt l=2 w=0.42
+XN y a vss vss sky130_fd_pr__nfet_01v8 l=2 w=0.42
+.ends por_weak_inv
+
+.subckt brownout_por vss iref vref vdd pgood reset_n
+* Divider. While pgood is low (pgb high) XHYS shorts RB2: release = 0.6 V x (RT + RB1) / RB1.
+* With pgood high: assertion = 0.6 V x (RT + RB1 + RB2) / (RB1 + RB2).
+XRT vdd sense vss sky130_fd_pr__res_high_po w=0.69 l=1131.70
+XRB1 sense hx vss sky130_fd_pr__res_high_po w=0.69 l=790.71
+XRB2 hx vss vss sky130_fd_pr__res_high_po w=0.69 l=59.17
+XHYS hx pgb vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2
+* CT compensates the divider against the comparator's gate capacitance, so sense follows a fast
+* supply edge at the divider ratio instead of with a 70 ns RC lag.
+XCT vdd sense sky130_fd_pr__cap_mim_m3_1 w=10.99 l=10.99
+
+* Bias: iref sinks into a diode; the comparator tail mirrors it 1:1.
+XB iref iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=20
+XT tail iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=20
+
+* Comparator: the mirror diode sits on the sense side, so n1 (the vref side) rises when sense
+* rises above vref and falls when the loads or the bias give out. A 10 Mohm pull-down holds
+* n1 low (not good) while the bias is absent.
+XM1 n2 sense tail vss sky130_fd_pr__nfet_01v8_lvt l=1 w=40
+XM2 n1 vref tail vss sky130_fd_pr__nfet_01v8_lvt l=1 w=40
+XP2 n2 n2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=1 w=4
+XP1 n1 n2 vdd vdd sky130_fd_pr__pfet_01v8_lvt l=1 w=4
+XRPD n1 vss vss sky130_fd_pr__res_xhigh_po w=0.35 l=1355.79
+* CN2 makes the mirror gate follow a fast supply step, so the loads start off and n1 cannot
+* pulse high (a false pgood) before the bias has settled.
+XCN2 vdd n2 sky130_fd_pr__cap_mim_m3_1 w=9.81 l=9.81
+
+XI1 n1 pgb vdd vss por_inv
+XI2 pgb pgood vdd vss por_inv
+
+* Reset timer: RCH x CD sets the timeout; while pgood is low RDS discharges CD slowly, so a
+* short dip leaves it above the switching point. Once XI4 has switched, the gated feedback
+* pairs snap dly to the rail it is heading for: XDF1/XDF2 to vss (reset asserted, pgood low),
+* XPF1/XPF2 to vdd (reset released, pgood high).
+XRCH pgood dly vss sky130_fd_pr__res_high_po w=0.69 l=1322.01
+XCD dly vss sky130_fd_pr__cap_mim_m3_1 w=28.68 l=28.68 m=6 mult=6
+XRDS dly ds vss sky130_fd_pr__res_high_po w=0.69 l=197.94
+XDS ds pgb vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1
+XDF1 dly rb df vss sky130_fd_pr__nfet_01v8 l=0.15 w=1
+XDF2 df pgb vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1
+XPF1 dly rb pf vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=1
+XPF2 pf pgb vdd vdd sky130_fd_pr__pfet_01v8_lvt l=0.35 w=1
+XI4 dly rb vdd vss por_weak_inv
+XI5 rb reset_n vdd vss por_inv
+.ends brownout_por

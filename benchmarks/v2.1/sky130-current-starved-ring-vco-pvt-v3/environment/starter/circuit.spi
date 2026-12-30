@@ -1,0 +1,3 @@
+.subckt current_starved_ring_vco vss vctrl vdd vout
+* Implement your Sky130 current-starved ring VCO here.
+.ends current_starved_ring_vco

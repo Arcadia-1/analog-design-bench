@@ -1,0 +1,3 @@
+.subckt ldo_2v5_1v8 vin vout vss vref iref fb gate_drive gate
+* Implement your Sky130 2.5 V to 1.8 V 100 mA LDO regulator here.
+.ends ldo_2v5_1v8

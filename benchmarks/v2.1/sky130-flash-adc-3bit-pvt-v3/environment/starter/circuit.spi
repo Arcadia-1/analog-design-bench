@@ -1,0 +1,3 @@
+.subckt flash_adc_3bit vss vdd vrefn vrefp clk vin b2 b1 b0
+* Implement your Sky130 3-bit flash ADC here.
+.ends flash_adc_3bit

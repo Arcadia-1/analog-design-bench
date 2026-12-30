@@ -1,0 +1,3 @@
+.subckt sar_adc_4bit_async clks dout3 dout2 dout1 dout0 vss vdd vinn vinp vrefn vrefp
+* Implement your Sky130 4-bit asynchronous SAR ADC here.
+.ends sar_adc_4bit_async

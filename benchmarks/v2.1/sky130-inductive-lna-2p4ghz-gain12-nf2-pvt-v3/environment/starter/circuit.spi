@@ -1,0 +1,3 @@
+.subckt inductive_lna vss iref vdd rfin rfout
+* Implement your Sky130 2.4 GHz cascode LNA here.
+.ends inductive_lna

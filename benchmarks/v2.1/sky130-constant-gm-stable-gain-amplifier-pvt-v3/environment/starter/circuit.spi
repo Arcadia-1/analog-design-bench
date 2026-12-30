@@ -1,0 +1,3 @@
+.subckt cgm_amp vss iref vdd vinp vinn voutp voutn
+* Implement your Sky130 constant-gm stable-gain amplifier here.
+.ends cgm_amp

@@ -1,0 +1,3 @@
+.subckt ldo_ota5 vin vout vss vref ibias fb gate_drive gate
+* Implement your Sky130 PMOS-pass LDO here.
+.ends ldo_ota5

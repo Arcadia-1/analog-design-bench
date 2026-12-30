@@ -1,0 +1,3 @@
+.subckt fvf_sampled_buffer vss iref vdd vip vin vop von
+* Implement your Sky130 1 GS/s differential FVF sampled buffer here.
+.ends fvf_sampled_buffer

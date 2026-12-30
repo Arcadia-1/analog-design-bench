@@ -1,0 +1,3 @@
+.subckt pll_charge_pump vss iref up dn vdd vout
+* Implement your Sky130 PLL charge pump here.
+.ends pll_charge_pump

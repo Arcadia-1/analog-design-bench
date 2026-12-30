@@ -1,0 +1,3 @@
+.subckt current_starved_ring_vco vss vctrl vdd vout
+X1 vout vdd vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+.ends current_starved_ring_vco

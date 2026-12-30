@@ -1,0 +1,3 @@
+.subckt bidirectional_level_shifter vss vddl vddh a_low b_high oe dir
+* Implement your Sky130 bidirectional dual-rail level shifter here.
+.ends bidirectional_level_shifter

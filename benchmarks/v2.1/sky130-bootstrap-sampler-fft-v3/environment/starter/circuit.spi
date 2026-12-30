@@ -1,0 +1,3 @@
+.subckt bootstrap_gate_driver vdd vss clk vinp vinn gatep gaten
+* Implement your Sky130 bootstrapped sampler gate driver here.
+.ends bootstrap_gate_driver

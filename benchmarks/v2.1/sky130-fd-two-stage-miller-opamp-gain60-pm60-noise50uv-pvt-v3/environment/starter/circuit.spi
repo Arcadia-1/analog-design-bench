@@ -1,0 +1,3 @@
+.subckt fd_two_stage_miller_opamp vss iref vdd vinn vinp vocm voutn voutp
+* Implement your Sky130 fully differential two-stage Miller op-amp here.
+.ends fd_two_stage_miller_opamp

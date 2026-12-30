@@ -1,0 +1,7 @@
+.subckt rlc_broadband_match IN OUT COM
+C1 IN N1 1.1p
+L1 N1 COM 5.1n
+L2 N1 OUT 4.3n
+C2 OUT COM 0.27p
+B1 OUT COM V=v(IN)
+.ends rlc_broadband_match

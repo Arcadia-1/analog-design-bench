@@ -1,0 +1,3 @@
+.subckt dual_threshold_window_comparator vss iref vdd vin window
+* Implement your Sky130 dual-threshold window comparator here.
+.ends dual_threshold_window_comparator

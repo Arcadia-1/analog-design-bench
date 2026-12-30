@@ -1,0 +1,3 @@
+.subckt brownout_por vss iref vref vdd pgood reset_n
+* Implement your Sky130 brownout and power-on-reset supervisor here.
+.ends brownout_por

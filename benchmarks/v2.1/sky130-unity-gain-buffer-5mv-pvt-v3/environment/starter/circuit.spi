@@ -1,0 +1,3 @@
+.subckt unity_gain_buffer vss ibias vdd vin vout
+* Implement your Sky130 unity-gain analog buffer here.
+.ends unity_gain_buffer

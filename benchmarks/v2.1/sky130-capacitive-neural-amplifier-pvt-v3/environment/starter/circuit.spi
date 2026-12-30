@@ -1,0 +1,3 @@
+.subckt neural_amp vss iref vdd vref nin nout
+* Implement your Sky130 capacitive neural amplifier here.
+.ends neural_amp

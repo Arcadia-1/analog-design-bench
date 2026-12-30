@@ -1,0 +1,3 @@
+.subckt ota_5t vss ibias vdd vinn vinp vout
+* Implement your Sky130 five-transistor OTA here.
+.ends ota_5t

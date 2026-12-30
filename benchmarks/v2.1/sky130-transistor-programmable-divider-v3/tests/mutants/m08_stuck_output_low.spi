@@ -1,0 +1,3 @@
+.subckt programmable_divider clk reset enable sel0 sel1 vdd vss clkout
+X1 out vdd vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1
+.ends programmable_divider

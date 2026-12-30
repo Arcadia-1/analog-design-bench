@@ -1,0 +1,21 @@
+* Pseudo-differential pair of cascoded-bias two-transistor NMOS FVFs.
+* MOS terminal order: D G S B (drain gate source bulk/body).
+.subckt fvf_sampled_buffer vss iref vdd vip vin vop von
+* Fast wide-swing PMOS cascode bias (8x mirror = 400 uA/branch, compact cas_p
+* capacitance for > 3x faster cascode pole and sub-0.4 mV settling across all corners).
+XBIAS_REFERENCE iref_top iref_top vdd vdd sky130_fd_pr__pfet_01v8 l=1.0 w=20 nf=5
+XRPCAS iref_top iref vss sky130_fd_pr__res_high_po w=1.00 l=17.25
+XBIAS_P cas_p iref_top vdd vdd sky130_fd_pr__pfet_01v8 l=1.0 w=160 nf=40
+XBIAS_PCAS drain_p iref cas_p vdd sky130_fd_pr__pfet_01v8 l=0.35 w=64 nf=16
+XBIAS_N cas_n iref_top vdd vdd sky130_fd_pr__pfet_01v8 l=1.0 w=160 nf=40
+XBIAS_NCAS drain_n iref cas_n vdd sky130_fd_pr__pfet_01v8 l=0.35 w=64 nf=16
+
+* Positive FVF branch.
+XINPUT_P drain_p vip vop vop sky130_fd_pr__nfet_01v8 l=0.4 w=44 nf=11
+XFEEDBACK_P vop drain_p vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=4
+
+* Negative FVF branch.
+XINPUT_N drain_n vin von von sky130_fd_pr__nfet_01v8 l=0.4 w=44 nf=11
+XFEEDBACK_N von drain_n vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=16 nf=4
+XDUMMY_RUNAWAY vss vss vss vss sky130_fd_pr__nfet_01v8 l=5 w=50 nf=5 m=47 mult=47
+.ends fvf_sampled_buffer

@@ -1,0 +1,1731 @@
+{
+  "schema_version": 1,
+  "toolchain_config": "toolchains.toml",
+  "description": "Formal MOS terminals extracted from the pinned Sky130 PDK; g and gate identify exposed gate terminals.",
+  "source_root": "/opt/sky130",
+  "source_sha256": {
+    "continuous/models_fet.spice": "18be82d04a5a300410475eda3bb4f569b2fe092d9accdc4215ec7179b1894f18",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__esd_nfet_01v8.pm3.spice": "b00978da581468871971827a5d635440c7df9b7648ee52ba3dd8b8f26da64d80",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__esd_nfet_05v0_nvt.pm3.spice": "e2d6f3d08fa664eb5e6f875ea0c02e207b31fbbc29e65c1a522a29eb32412b25",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__esd_nfet_g5v0d10v5.pm3.spice": "167d3a824f9402a1c75ce96b2e393d7e044578a488fcd5e5155b59ddeabace04",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__esd_pfet_g5v0d10v5.pm3.spice": "a1dfbac415cd5b8f0a69f0de4a9bf53b8920e264d3a07783b8d9dd2bf511072f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8.pm3.spice": "6a1254b3af66d379c5a7944ed0b5c71f739b6055b905b78f32a9fb51539e1a54",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8_lvt.pm3.spice": "5c875168764259a5ed8d40293751429acf3668347cb9415e0eda20bb8333af77",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_03v3_nvt.pm3.spice": "b4bd56719dbce94a0a9134d4224a226cdf586238a9ff142c0ea7654065a55a8c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_05v0_nvt.pm3.spice": "03c6de985d6ad50aada78ac92fded0912a552ebc3fbdf65d667f842e437c480e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_20v0__subcircuit.pm3.spice": "64b63a8bd76ca1a5f7f14849d80399e99dd85ed39534c452ae65c4a3fa19e270",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_20v0_iso__subcircuit.pm3.spice": "0ba6101d75c9ca9271c9e0254901804a33f2981d6a7b60e35d3a71e311e9fc56",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_20v0_nvt__subcircuit.pm3.spice": "1b3c68a09794e92515d24ff596f92e087b527f68eb696df63dfadb3a78cb9c04",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_20v0_nvt_iso__subcircuit.pm3.spice": "fcdf3169ba6a10affe47ba05ede00eab7d47c1d473e66f71c0656d91f102afc7",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_20v0_reverse_iso__subcircuit.pm3.spice": "062eab05dff385bd35c8505351b7a15c38e47cbdb723aa7a056018bc0834c742",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_20v0_zvt__subcircuit.pm3.spice": "a2173e3b3d601fc070e8c2babad25c01f6d0c61df8b3432d25245c800d51389d",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d10v5.pm3.spice": "50aee0481defd69970d9ac09eafe9b27435b9a88f1d8b41fde99a418c3445f8e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d16v0.pm3.spice": "95d37f7f07b7bd93fdcbcbae43ab23478360348394dced4f467a69d15a17d0d5",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d16v0__subcircuit.pm3.spice": "8da026795a287790d5ad324f90ceae2130eaf2fe38ce4f70648c984141fa5f63",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8.pm3.spice": "4a634f10ffd773e92e8e95ef1dec820534172164a696ea0f10c19a825cfd6656",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8_hvt.pm3.spice": "802f51505b9e68e3d0286505e509c136f79e269fe3e091bf1206dfd922d01f92",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8_lvt.pm3.spice": "186b33f469160d46403c0d8f08918733b8b007efe996131a843b5007a62e5919",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8_mvt.pm3.spice": "0ce88958b752e4311cee9119a34d606a2883022134d35f99e679b92d7603d5b1",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_20v0__subcircuit.pm3.spice": "5ac0449e927e098e43b89b7ad84c506e59aca864fd8d1dae8e1f15b1dece9660",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d10v5.pm3.spice": "aa0aa0635756128716906b01d700c7dc5f2c90131148c688f409b66a3663551f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d16v0.pm3.spice": "f61567098b8dcc89adae232b90321c46e1e92cb24fede2cf1973732cba6c6400",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d16v0__subcircuit.pm3.spice": "1e0c19100db1bb3f78b2faf59d8e5a12d890fba53866da570302f7cc4605c9f5",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8.pm3.spice": "dd1d04c190d31692e149c9a59f0901a6e9ea2666e43f842178d329ec840ccb8d",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W1p65L0p15.spice": "28b85e95c344564e4974cc6328ca017bf3f34af267b4053ce0d81774b58f2164",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W1p65L0p18.spice": "5468e3d7b606b3e010e8d9d62b263b03de66235f18504b766f3eb02420bb2402",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W1p65L0p25.spice": "50cc4570898d6669f52413d2161ef3d38e15b82dd61d8a131f9f3092df56b06e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W3p00L0p15.spice": "505e912d11a7e11954001d0d6accc7d90796cd35d957d6d5f43f8a186307ca59",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W3p00L0p18.spice": "8fab7710417d3f0981784f4c6d72324f912ef9b82ad1f24038c09baafb59eb31",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W3p00L0p25.spice": "4cc2b8166b698501eb7f8241ac6cb2d6d32fadcbcd90ca5d08c9f14187bbe561",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W5p00L0p15.spice": "15c0f60a287a891d838dfc2efebe95ff2ffdb1d4f73a0342efd88070c325f8ae",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W5p00L0p18.spice": "5d438f4afd69c9d269eeb9c84f0dbe146ce03a91520e1dfeff8833faaf92c15d",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM02W5p00L0p25.spice": "a2a116616d06793eef85ea5e15f571cdf034e3d5c057d8b3ef1836c6b41cd447",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W1p65L0p15.spice": "6adc72db707a66730ec8c0cad432a82dcedde3a2374271001ce7960cf03e8f6e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W1p65L0p18.spice": "789687635580b8713776a0fd27046a0b13b43fd236c070f5f94655be560dfa60",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W1p65L0p25.spice": "382a3c8907dbda8c17606507a1939f9f68c566ab2b5bda6d09826ee5eda2244d",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W3p00L0p15.spice": "96acf9b11c58dce4257fc94976f36f327f92dfd5d1f449fb7a5f997970f296ab",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W3p00L0p18.spice": "9c816fd150d2e62bdee097d412d3d40df86d3e410889b52df93d1e36e98833db",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W3p00L0p25.spice": "672b45d2d3e51daf098a4380425b4f96fdb21e0f51a4b2ef7309bce28c618b17",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W5p00L0p15.spice": "1119fc65cb46840610befff6a0ce660b275293ffc87390275a2f572fbcc28877",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W5p00L0p18.spice": "334acb5952dec60ab00c2ea308170709dcbf95527923e3b32c3de7c89fd917cb",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_aM04W5p00L0p25.spice": "3c77b002a89eaa7f3fb00225fe156c68552775acc91b7c6ffac68bb0b591536f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_b.pm3.spice": "b3eca56bef28f3478720070144fd6d9a96dfeba2f8929033958f6debb54d31d2",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_hcM04W3p00L0p15.spice": "9d10fabc2e02ab71c46a607c041a82bdf4893774ed1aff58beb40909d885c42c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_hcM04W5p00L0p15.spice": "c478ab097bf5c5b2834accf22b5033c76e860c59aaa497fbada21814b606882c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt.pm3.spice": "0bb1e7a3df76f120ba9b3afaaf125eab8c7c112d9fe0f62e0759ac0cd0c4626f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF02W1p65L0p15.spice": "c87d6e68600610a6f91340a08bc38dd90271615c27e4ec0397734a8aaaa9c59a",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF04W0p42L0p15.spice": "6ed8dd9004c7aea9feaa3affda67b49b01ae525df7b2b8a833c1b7f43ae90ee8",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF04W1p65L0p15.spice": "8244abf6daf635131f8750638cb9457ea07bb32bd6c82a6f4aaae556e32b999b",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF06W0p42L0p15.spice": "9c360c10d649eab51c8c891ec2f43bed4c37248e9c39c7b773db5f29a926b618",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF06W0p84L0p15.spice": "34ea219284858b72163e108cf80d41e39298595fb247c2cb61000f9b81b0be7a",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF06W1p65L0p15.spice": "c24fed212d167667fbba243bfdf76e141d8a4536cdff15709e7e36b4ce36aff8",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF06W3p00L0p15.spice": "0a777179a189c2944f8c83de1ca0358a8eeccdc2a3f8c1a9d270542b9d7e69cb",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF08W0p42L0p15.spice": "9d6aa75d1cda9c8f9133497d9f5382858081358fd05213d148aa16b4475948a3",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aF08W1p65L0p15.spice": "c7ba99a0e9a9f91a7901ba1d54f1bf77f3ff2fd266806a10841461d0d5a47245",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W1p65L0p15.spice": "0c04702cac865d3adb5790dcff4f9e2d89f6592a0315499316ae3c2f8f6fcd0f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W1p65L0p18.spice": "151c958abd315f40abb52267d0066cc43e5c910b61bfb160a0d2ee2cca29338c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W1p65L0p25.spice": "9ac041e26fffd4e39eec015155dc4aec5c3f5dbc82a8d0880126d70766b0d39f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W3p00L0p15.spice": "bac3501fbfe3e2e2b5bd3f74b1ffda131c33689c6c31d3ea07786d58d6176680",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W3p00L0p18.spice": "0a6035d41f810486fb5e2dd7164443fde6761ae0dcbe008574dde4cc965244eb",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W3p00L0p25.spice": "c34bb0d3ba3ae6d33601eb218b44749dbfe06c402508c0f26f1113ddb5904287",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W5p00L0p15.spice": "19de5eafb9614eec48af1d65caa852b36ac4d1f44be4a9726e6097b6b0009a7e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W5p00L0p18.spice": "12d18dfed97a37e1f1c046ea34f2d873bba2cdaeab6db78d7ec605756cb7dc67",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM02W5p00L0p25.spice": "043d8ba428278359f968b9302a313a529f0add006ba7ff3cccd5503fc3c7ebc2",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W1p65L0p15.spice": "5665753ad0f113977f595ed85e689b518cf70085c3c065088d20874080b2fc70",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W1p65L0p18.spice": "29a9e8ef4e83cc3189b49f81fed88f5b7a5ad4a71e1c609bf9cd09915a086889",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W1p65L0p25.spice": "97efacf7b31269a651fe953dfa16b4b5c048d2c6b50c42d07f7544bdcc3a2fc9",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W3p00L0p15.spice": "6354087f43c2adb9b56764438059fc888ccb9b24fe64c07146abba58d07b21a4",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W3p00L0p18.spice": "5e5b1d173e3d094cd06d0f08da6afec8353e2c2b0a6692196431324a37c1a937",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W3p00L0p25.spice": "0a81252b90701d17f6ce3515650472b49439a10946ce07317737542f1177a598",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W5p00L0p15.spice": "605ba9432f8e71e98cc7956d13ef8463b67faaae73868a5fa9c4a4080b9e6be1",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W5p00L0p18.spice": "9b1b65184e3a0e7ebe9a06d8ee4ec0d0b8853755efc5d43558363a4370a1a5f0",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_aM04W5p00L0p25.spice": "b603684c03111de2227e5df29431a55dae298e7fdf5716499b16a3bdc2862e11",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_b.pm3.spice": "188171b49208b7c63a8f265d97cc96c73398735610ef05ee9f6d322cbd45a1c7",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W1p65L0p15.spice": "1d2efecf1c15be8d4263d4b2108030c4aeddab75b45411703d0332902d36c4be",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W1p65L0p18.spice": "3b445f1992357abb82fa8314e886860f30714777c522fa8bd79fed215586d580",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W1p65L0p25.spice": "2473f2a6201dbafe2d45ab35271204982a9beb7d6f7a1049c43758cb0ec3f347",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W3p00L0p15.spice": "8cfc24b93485585abc56a6cf0c0ef3b6619cefc2d57d8b34f34d9e80a10f1918",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W3p00L0p18.spice": "c9bdea6ac44cdb84d78f23acc725b94cd89f6174c05bbddf1b56b28c3d96a07a",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W3p00L0p25.spice": "0b4504aefd1c1ac56829e2f1e4420cb655a8f5b2d3be3444245422c1306a3f70",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM02W5p00L0p15.spice": "c0e9a91ac3ac59fcc67b45258610ddfbe58ce486fae00dfb4a9af6080743f2b2",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W1p65L0p15.spice": "9a13ce2ef1ffb62b0e5b5c9dd7ebec084b20bf64841d83c48001941314a440bd",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W1p65L0p18.spice": "30b35ccc30e98b6986c2df0bd2470657b99bc3ba353f6b7afed7d945ff0b02e1",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W1p65L0p25.spice": "bbb57a042cace0bca4ede4904bde9efa74573a8b13958de153365f18da424ee2",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W3p00L0p15.spice": "51d74e863502eeed4b585a1e05001d4dbc29d1967bb3ce68a7ab1bb2fb7c06a9",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W3p00L0p18.spice": "c06e467675fb12789f1f0f177e76b1037da84528b5f344300f3fe786a9ef83bd",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W3p00L0p25.spice": "73ed509d19d79ca0f1de42566153a88932a7ff6bf18322ab3377c33df9e3b058",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_bM04W5p00L0p15.spice": "f2335bc06f3af70443c3b1d3f5d7d7589274fa5eb9c0ad9e29841026e111e068",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W1p65L0p15.spice": "6d6177435f57ca62cf11740e879ed24ab2835725b5ddf40364c1475364dee6df",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W1p65L0p18.spice": "d5f3887029c2582e28bab332953cd446339a87d921be93cf6a495b3f39420521",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W1p65L0p25.spice": "3c99611aee08f9a0efb81f81eff5397e7faa4e03b344df2b12b1707c011721bf",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W3p00L0p15.spice": "980648f640a6e1edbe00265786ea53a5d8639a9cb3d008d50338ba93cce0ce34",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W3p00L0p18.spice": "7cc88abd33e49e4a4df98dcd656772c81bccaf8dd641025ef271a730b2775830",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W3p00L0p25.spice": "4b86cd40c567446a1fa0debfd17b25c12c5daa67905fa716a03c4502401ad458",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W5p00L0p15.spice": "2dbe9dce1667b2606f9a34d401a4839f099eec57ad711932acf72537b3564bc0",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W5p00L0p18.spice": "f93b2c2a0b201ab84f1bbd7cb1263c19112ba2f2e0562f0be60d604f721e39da",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM02W5p00L0p25.spice": "fefb7f74f4650a48c7c4080864172880caac1a4f93ee9777730a3055ceeedac5",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W1p65L0p15.spice": "c9bed5d9d85bbf3c6d309ac40d40abcd25143a1e32df23085f2b16f151ee11f5",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W1p65L0p18.spice": "d665a2fb38cacf39ac403cf71b6d8dc84c2a70ffddb697331416a3d8f19db5bc",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W1p65L0p25.spice": "dcf4c8ae0779e8bec7c60e81f6893f22c9c087f51fee9caddf43c7614baf7e5f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W3p00L0p15.spice": "6369d84af1a7928aea199318fd514820858be8f1251a31260f2cfddfd018f093",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W3p00L0p18.spice": "aab27bd02da1e00978ea4ffff9c51a168d245e3683b19ee497d496e082aaf828",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W3p00L0p25.spice": "8b7d1705ab389e7f43be58ab8791243e5fd099ada027e3d482e2fbc75153f4fa",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W5p00L0p15.spice": "810489454cd0aa9f4d0032195959f37536cf907934e735b1a05b53ff2a863b15",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W5p00L0p18.spice": "458617a901833b1b67d4c76eeff22342ed8e8e220d55d0a3e24e360535683283",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_lvt_cM04W5p00L0p25.spice": "e781404a1d907028360ed71e7b6ce0254285c1a20da575771320107110147fe0",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_mcM04W3p00L0p15.spice": "b5a5938aae7f4965389070155995f2303fc11336e1a0dc5d41f05f467748e336",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_01v8_mcM04W5p00L0p15.spice": "57ac9db23162f3c6e47d4631b4d4316d545d18bdff409bc61589500d42f4a038",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_20v0_nvt_aup.spice": "64a219193e37c8b4861d87b916ceb43ed7ef769fe0f0e760278c183549f5e15c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_20v0_nvt_withptap.spice": "b34b9ef19fdad4f2e78dcecad438a7b967fdcfa4146da8de54e1e9b0eb268079",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_20v0_zvt_withptap.spice": "439abfe3b3ad1c06a603198390645304166eb43a51068bd3747a3d9f7f90546f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5.pm3.spice": "cc1cd3b324345059e5d21abf48c731ba740ad1d5b7ac073ec015ba2817b8ae1c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_aM04W3p00L0p50.spice": "9481ca8e6201f5f2df904723c9305f17307b612428ebd304448e7fe2911c2a72",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_aM04W5p00L0p50.spice": "0df2524bc485e5ba4e8b1f8c7afc7b854948c3d2af9c7f703bcb1c4b25729d9d",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_aM04W7p00L0p50.spice": "c807e692a484b447d21ccee6a42795d65f70dc0fffe4db6200bce1ec8df6cef5",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_aM10W3p00L0p50.spice": "5a73e2f5894b9a2bbd60f1cc7a8f4bc6a047420d8d1d3ddc844083a4aa15cbc8",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_aM10W5p00L0p50.spice": "261160ccfdaf2cc94f92857d8ac366b7a84a0419cc2d7e33ed01cd59f2b01695",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_aM10W7p00L0p50.spice": "6c4dfff70f1f23eac584630377a4c07159cf22df6851914b2db308a6a2bab648",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_nfet_g5v0d10v5_b.pm3.spice": "31414444562c296ec69fa20e871e18f09a796417d6fa268027f7196c12ac64ef",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8.pm3.spice": "089d6c9a4cc5fc7aa4cc2da6ed62fe843cdc4e387faa92efb59f7681c5d785b7",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF02W2p00L0p15.spice": "ac2996bb2b8880d4b032f139ef230257a26f0ecfbb3f7c38fe500f059dc1f0c1",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF04W0p84L0p15.spice": "efedfa895833982b0b3b575565aeeaa660d14c967dc48154e303bf3cd5d4c070",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF04W2p00L0p15.spice": "4eac48fbfb09d81d46727c893b65cd829d550f3a56fb6d4c736451d25a521226",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF04W3p00L0p15.spice": "631f14e094b94630d7a38de3c242aedabd6a0af8a458047b6140e11547cdef1d",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF04W5p00L0p15.spice": "a8106753dc284e4851e8601571efe639cdd59b2db98d254637608db6babd8bf4",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF06W0p84L0p15.spice": "2b2a25337ac72d990cbc035daff59dda073cdb5a931ecfbd88901fd178acb764",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF06W1p68L0p15.spice": "54c4a8f33c9cec73aa58d625030fb51372f660672fa3dab9f0db78e8be154503",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF06W2p00L0p15.spice": "4bb91ca51c0ea3946141ee5981ef4eaae862f718dadd99c9e46299c86a2ed151",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF06W3p00L0p15.spice": "dc22c21b87c77d9f641a949797ac9fc22e922e6670f6acf475c1e42041d7aab1",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF08W0p84L0p15.spice": "9a61c82fa8aed95f4fc9d4bf57903c2964947ff75d86d3333d3d52d40f75e5ab",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aF08W1p68L0p15.spice": "80f816e0cf3176eec7154f9b6f80ba8f089b6a9b3141e81bc495d3546e1265c0",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W1p65L0p15.spice": "b14d8905d882f86dbe3d69e18bc32eb25eaa2c1ddb86e05770cdc823aacccc64",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W1p65L0p18.spice": "bd9b150b65a8a17e6b6133ef8f369158582c663dce0bef13a3718b02750a318a",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W1p65L0p25.spice": "c0f38c5d85b99e8ad557ed77caac4143423535777893393376cabecfaf1e0276",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W3p00L0p15.spice": "9d46c38648a35d9b0cc5498b3e8099fef68746c1365e50def0f9ba602fcf5cef",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W3p00L0p18.spice": "b6e5162bbdb92cb3463f4e61504bbaf58876d2b43fc98ab1606cbf79913cb4b1",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W3p00L0p25.spice": "40fe17ef9d959b3f3752d3f554f74e22be14b8f243daea56064765e55734a123",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W5p00L0p15.spice": "35c15fbb81e4395163fa24745647c9d8031aab1bf9ea666dedba2f97dc6f8442",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W5p00L0p18.spice": "ea646d084e53483eb84cb222dac88fb62dd9c0e5446749522624ce45acc4520e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM02W5p00L0p25.spice": "11f177e165a2f82e3f58fdc3ee4065f6a257588b01302113a81de184507040bf",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W1p65L0p15.spice": "a80c307756fc475bf3f414c54b46e12a471e26ce025391ddb887fe61059a6bc0",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W1p65L0p18.spice": "1ba6f6f456825719b17203a9fbc5645b6c97a85d378737aeb1440296729c368e",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W1p65L0p25.spice": "a8da7e5c5b96c4de421b85f15acc470ea95c5797ce22bf04323e54849e4ef3ef",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W3p00L0p15.spice": "f867233e6224b1f5f1ceb0e9e6b99dd1749b7a2f59b545bede2b12c968693b4f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W3p00L0p18.spice": "2579e0141e93fd26c18cf4f8f14da7f66e4939804bc8922af5ad8770d8efe303",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W3p00L0p25.spice": "43a114b27b03e595eab2a4494a8019d233801fc7ff5b93934d6d8b5c01788131",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W5p00L0p15.spice": "0e0c8e3c9c88e15a90ecc23e426ddff13d2112fd24b6988643bfe7b96c73191a",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W5p00L0p18.spice": "0d3502a8946e8173e7438634c9c9f572567322bfbe25bf809e667efc6bea5493",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_aM04W5p00L0p25.spice": "13ba61de9d8de45221c32808759874169149b31bebaeef81065e99d4e392edfa",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_b.pm3.spice": "e5ed14af71ad71967109753d727cf47125a8d5f3b049f130cf9201aac8625e3c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_hcM04W3p00L0p15.spice": "134657d4526440b4104a1c22edd11dee0af4675304477f8225d65415f503566f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_hcM04W5p00L0p15.spice": "0742b8b8f094be65b37404793b889bce31e8b827df03a2918ad418b391ffff6f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM02W3p00L0p35.spice": "0f3af3d5abd79ee2d7ad6eb289c2b9524aafe33596c392ad223d36ca198fde38",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM02W3p00L0p50.spice": "b3ed352d2fafead44f5aaf8d35b72e18f8cd5b8abd43c95e647927845ef809ed",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM02W5p00L0p35.spice": "a27cee9102f00b83f2ac1479bce48eb4e5632af5fed3d05be05f411dde6900f2",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM02W5p00L0p50.spice": "de63bfad93e51219687452b1c4ef990f641c1fe8d77a73e8a7a85ab86a7a866a",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM04W3p00L0p35.spice": "5aaed3ff819dd5c2b2325f2c4312931e70c60ea95aafe10c30fc634ab48cb962",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM04W3p00L0p50.spice": "dcccfd6fcef5a1404f2a4e4c4c2db1de53f6582e446e379b2017b4977dbc2679",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM04W5p00L0p35.spice": "4f228c30fbecc384e6a0362a5ab7f661b039f1db87a088d72ec9606492f622c5",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_lvt_aM04W5p00L0p50.spice": "116a525287171ba1544361773ee4073953fe7a22bf6e43fe58501c4368f6978b",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_mcM04W3p00L0p15.spice": "99a7c128d299e7103e44c1ecd5a9b27dec6bd3d36e759cfcdeff78609180be33",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_mcM04W5p00L0p15.spice": "c25db65d0445586cc2875d5f28114fc24e3d2b470ec5d61668215013fffbd20f",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__rf_pfet_01v8_mvt.pm3.spice": "c1994983307665666126446655157fc4cf458a5e43b464bd74e1a12e6e9b790c",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__special_nfet_latch.pm3.spice": "634af21934ab8f0838888ca695fea99b73b23136b5dc998a68c8bd40cf837f11",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__special_nfet_pass.pm3.spice": "065c3a36cd891edc4cba6f8c6fe5d1318a103e90cb4c3a0c02d20b06abfe3256",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__special_nfet_pass_flash.pm3.spice": "484f90f58677ce58e6cf0a46513275618ec61369aef7b684bd7b12c8ef56a2c0",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__special_nfet_pass_lvt.pm3.spice": "a19185ab805a9bb542c911fc9e3184406b8b173c8f49caa52beaa09a83ba466b",
+    "pdk/sky130A/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__special_pfet_latch.pm3.spice": "a71d8e707ff90f4ee23cfe84c1c660f6c50609ce320c3602573bb646ac510978",
+    "pdk/sky130A/libs.tech/ngspice/sonos_e/begin_of_life.pm3.spice": "728b5e80e51897836d22596cdc7f14d7a329acc9b4348c8f41bbdc1ea9861e5f",
+    "pdk/sky130A/libs.tech/ngspice/sonos_p/begin_of_life.pm3.spice": "d7210f37af9e89969c551c0a1fbd47e825375486ddc6eafe6d2b498e5934b9d7",
+    "pdk/sky130A/libs.tech/ngspice/sonos_see_e/begin_of_life.pm3.spice": "96a15f8c9c4b0d18edd2d1e8c3c58eb687f51e54c8fc71b1c221ebb9e820880e",
+    "pdk/sky130A/libs.tech/ngspice/sonos_see_p/begin_of_life.pm3.spice": "7703bda6f12960fd79c25753a5fbc89f0a236a1a7db50f8c32f5fdd993ac3261"
+  },
+  "interfaces": {
+    "sky130_fd_bs_flash__special_sonosfet_original": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_bs_flash__special_sonosfet_star": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__esd_nfet_01v8": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__esd_nfet_05v0_nvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__esd_nfet_g5v0d10v5": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__esd_pfet_g5v0d10v5": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_01v8": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_01v8_esd": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_01v8_lvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_03v3_nvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_05v0_nvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_20v0": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_20v0_iso": [
+      "d",
+      "g",
+      "s",
+      "b",
+      "sub"
+    ],
+    "sky130_fd_pr__nfet_20v0_nvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_20v0_nvt_iso": [
+      "d",
+      "g",
+      "s",
+      "b",
+      "sub"
+    ],
+    "sky130_fd_pr__nfet_20v0_reverse_iso": [
+      "d",
+      "g",
+      "s",
+      "b",
+      "sub"
+    ],
+    "sky130_fd_pr__nfet_20v0_zvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_g5v0d10v5": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_g5v0d16v0": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_g5v0d16v0__base": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__nfet_g5v0d16v0_base": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_01v8": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_01v8_hvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_01v8_lvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_01v8_mvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_20v0": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_g5v0d10v5": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_g5v0d16v0": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_g5v0d16v0__base": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__pfet_g5v0d16v0_base": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w5p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am02w5p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w5p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_am04w5p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w1p65l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w1p65l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w1p65l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w3p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w3p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w3p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w5p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w5p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm02w5p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w1p65l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w1p65l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w1p65l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w3p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w3p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w3p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w5p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w5p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_bm04w5p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_hcm04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_hcm04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af02w0p42l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af02w0p84l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af02w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af02w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af04w0p42l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af04w0p84l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af04w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af04w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af06w0p42l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af06w0p84l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af06w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af06w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af08w0p42l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af08w0p84l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af08w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_af08w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w5p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am02w5p00l0p25": [
+      "gate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w5p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_am04w5p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w3p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w5p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm02w5p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w3p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w5p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_bm04w5p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w5p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm02w5p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w1p65l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w1p65l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w1p65l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w3p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w3p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w5p00l0p18": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_lvt_cm04w5p00l0p25": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_mcm04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_01v8_mcm04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_20v0_nvt_aup": [
+      "d",
+      "psub",
+      "s"
+    ],
+    "sky130_fd_pr__rf_nfet_20v0_nvt_withptap": [
+      "d",
+      "g",
+      "psub",
+      "s"
+    ],
+    "sky130_fd_pr__rf_nfet_20v0_zvt_withptap": [
+      "d",
+      "psub",
+      "s"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_am04w3p00l0p50": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_am04w5p00l0p50": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_am04w7p00l0p50": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_am10w3p00l0p50": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_am10w5p00l0p50": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_am10w7p00l0p50": [
+      "drain",
+      "gate",
+      "source",
+      "substrate"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm02": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm02w3p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm02w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm02w5p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm04": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm04w3p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm04w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm04w5p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm04w7p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm04w7p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm10": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm10w3p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm10w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm10w5p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm10w7p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_nfet_g5v0d10v5_bm10w7p00l0p50": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af02w0p84l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af02w1p68l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af02w2p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af02w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af02w5p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af04w0p84l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af04w1p68l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af04w2p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af04w3p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af04w5p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af06w0p84l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af06w1p68l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af06w2p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af06w3p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af08w0p84l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_af08w1p68l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w1p65l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w1p65l0p18": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w1p65l0p25": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w3p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w3p00l0p18": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w3p00l0p25": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w5p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w5p00l0p18": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am02w5p00l0p25": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w1p65l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w1p65l0p18": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w1p65l0p25": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w3p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w3p00l0p18": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w3p00l0p25": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w5p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w5p00l0p18": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_am04w5p00l0p25": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w1p65l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w1p65l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w1p65l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w3p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w3p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w3p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w5p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w5p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm02w5p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w1p65l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w1p65l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w1p65l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w3p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w3p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w3p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w3p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w5p00": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w5p00l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w5p00l0p18": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_bm04w5p00l0p25": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_hcm04w3p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_hcm04w5p00l0p15": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am02w3p00l0p35": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am02w3p00l0p50": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am02w5p00l0p35": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am02w5p00l0p50": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am04w3p00l0p35": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am04w3p00l0p50": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am04w5p00l0p35": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_lvt_am04w5p00l0p50": [
+      "bulk",
+      "drain",
+      "gate",
+      "source"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_mcm04w3p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "bulk"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_mcm04w5p00l0p15": [
+      "drain",
+      "gate",
+      "source",
+      "bulk"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_mvt_af02w0p84l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_mvt_af02w1p68l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__rf_pfet_01v8_mvt_af04w1p68l0p15": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_nfet_01v8": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_nfet_latch": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_nfet_pass": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_nfet_pass_flash": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_nfet_pass_lvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_pfet_01v8_hvt": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_pfet_latch": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ],
+    "sky130_fd_pr__special_pfet_pass": [
+      "d",
+      "g",
+      "s",
+      "b"
+    ]
+  }
+}

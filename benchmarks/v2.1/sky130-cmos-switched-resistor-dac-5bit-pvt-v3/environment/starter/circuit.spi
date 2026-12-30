@@ -1,0 +1,3 @@
+.subckt switched_resistor_dac_5bit vss b0 b1 b2 b3 b4 vdd vout
+* Implement your Sky130 5-bit switched-resistor DAC here.
+.ends switched_resistor_dac_5bit

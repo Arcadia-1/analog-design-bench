@@ -1,0 +1,3 @@
+.subckt rlc_rf_bandpass IN OUT COM
+R1 IN OUT 1m
+.ends rlc_rf_bandpass

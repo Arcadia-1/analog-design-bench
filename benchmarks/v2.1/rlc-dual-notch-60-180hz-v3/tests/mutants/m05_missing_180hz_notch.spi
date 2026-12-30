@@ -1,0 +1,7 @@
+.subckt dual_notch_filter in out com
+L60S in out 201.335m
+C60S in out 34.9504u
+L60P out n60p 6.76125
+C60P n60p com 1.0406u
+RLOAD out com 510
+.ends dual_notch_filter

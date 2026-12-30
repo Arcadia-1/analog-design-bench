@@ -1,0 +1,3 @@
+.subckt lc_vco_2ghz vss iref vctrl vdd outp outn
+* Implement your Sky130 2 GHz differential LC VCO here.
+.ends lc_vco_2ghz

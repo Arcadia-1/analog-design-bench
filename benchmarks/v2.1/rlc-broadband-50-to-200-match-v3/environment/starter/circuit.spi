@@ -1,0 +1,3 @@
+.subckt rlc_broadband_match IN OUT COM
+* Implement your passive RLC matching network here.
+.ends rlc_broadband_match

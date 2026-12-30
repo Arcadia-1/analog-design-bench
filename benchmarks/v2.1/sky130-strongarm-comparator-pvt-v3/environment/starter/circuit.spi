@@ -1,0 +1,3 @@
+.subckt strongarm_comparator vdd vss clk vinp vinn outp outn
+* Implement your Sky130 StrongARM latched comparator here.
+.ends strongarm_comparator

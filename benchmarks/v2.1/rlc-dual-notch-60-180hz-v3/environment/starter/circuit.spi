@@ -1,0 +1,3 @@
+.subckt dual_notch_filter in out com
+* Implement your passive RLC dual-notch filter here.
+.ends dual_notch_filter

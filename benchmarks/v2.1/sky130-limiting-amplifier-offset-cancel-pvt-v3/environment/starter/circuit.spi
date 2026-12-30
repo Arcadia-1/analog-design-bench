@@ -1,0 +1,3 @@
+.subckt limiting_amp vss iref vdd vinp vinn voutp voutn
+* Implement your Sky130 limiting amplifier with DC offset cancellation here.
+.ends limiting_amp
