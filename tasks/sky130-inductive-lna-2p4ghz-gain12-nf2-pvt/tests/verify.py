@@ -50,6 +50,7 @@ RF_NAMES = (
     "power_and_bias_compliance",
 )
 KB = 1.380649e-23
+SOURCE_NOISE_PSD = 4 * KB * 290 * 50  # V²/Hz at the 50 ohm source, fixed across PVT
 
 
 def point_name(point: tuple[str, float, int]) -> str:
@@ -80,10 +81,10 @@ def run_bench(bench: str, point: tuple[str, float, int]) -> dict[str, object]:
 
 def run_rf(point: tuple[str, float, int]) -> dict[str, object]:
     row = run_bench("rf", point)
-    density = row.get("input_noise_density_max_vrthz")
-    if density is not None and float(density) > 0:
-        source_noise = math.sqrt(4 * KB * (point[2] + 273.15) * 50)
-        row["noise_figure_db"] = 20 * math.log10(float(density) / source_noise)
+    density = row.get("added_noise_density_max_vrthz")
+    if density is not None and float(density) >= 0:
+        # Both terminations are noiseless. The 1 restores the source contribution.
+        row["noise_figure_db"] = 10 * math.log10(1 + float(density)**2 / SOURCE_NOISE_PSD)
     return row
 
 
