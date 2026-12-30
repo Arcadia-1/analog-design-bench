@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "toolchain_config": "toolchains.toml",
   "description": "Formal MOS terminals extracted from the pinned Sky130 PDK; g and gate identify exposed gate terminals.",
   "source_root": "/opt/sky130",
   "source_sha256": {
